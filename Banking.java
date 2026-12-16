@@ -1,15 +1,17 @@
 import java.util.Scanner;
 
+import javax.swing.text.Style;
+
 class Banking{
 static float amount=2000;
 public void deposit(float amt){
     amount+=amt;
-    System.out.print("amount deposited successfully  \navailable balance is: "+amount);
+    System.out.print("amount deposited successfully  \n");
     System.out.println();
 }
 public void withdraw(float amt){
     amount-=amt;
-    System.out.print("amount withdrawed successfully \navailable balance is: "+amount);
+    System.out.print("amount withdrawed successfully \n");
     System.out.println();
 
 }
@@ -30,12 +32,19 @@ public static void main(String[] args){
                 case 1:
                     System.out.print("enter amount to deposit: ");
                         amt=s.nextFloat();
-                    b.deposit(amt);
-                    break;
+                        if(amt>0){
+                            b.deposit(amt);
+                            break;
+                        }
+                        else{
+                            System.out.println("enter positive amount");
+                            break;
+                        }
+                    
                 case 2:
                     System.out.print("enter amount to withdraw: ");
                     amt=s.nextFloat();
-                    if(Banking.amount<=amt){
+                    if(Banking.amount<=amt||amt<0){
                         System.out.println("insufficeient balance");
                     }
                     else{
